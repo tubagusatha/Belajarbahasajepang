@@ -2,13 +2,30 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Belajar Bahasa Jepang interaktif - Hiragana, Katakana, Kamus bersuara & Quiz seru untuk Laura!">
+    <meta name="theme-color" content="#e84393">
     <title>Nihongo Kuisu - Belajar Bahasa Jepang</title>
     <link rel="stylesheet" href="style.css">
     
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body>
+
+    <!-- Floating Sakura Petals -->
+    <div class="sakura-container" aria-hidden="true">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <!-- Theme Toggle (Fixed Position) -->
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
 
     <div id="home-view" class="view active">
         <header>
@@ -20,16 +37,16 @@
         <div class="grid-menu">
             <button class="menu-btn dict-btn" onclick="openDictionary()">
                 <span class="jp-badge">辞書</span>
-                Kamus (Bersuara)
+                Kamus Bersuara 🔊
             </button>
             
             <button class="menu-btn draw-hira-btn" onclick="openDrawMode('hiragana')">
                 <span class="jp-badge">✍️</span>
-                Corat-coret Hiragana - BETA
+                Coret² Hiragana
             </button>
             <button class="menu-btn draw-kata-btn" onclick="openDrawMode('katakana')">
                 <span class="jp-badge">🖍️</span>
-                Corat-coret Katakana - BETA
+                Coret² Katakana
             </button>
             
             <button class="menu-btn hira-char" onclick="startQuiz('hiragana_basic')">
@@ -58,6 +75,24 @@
                 <span class="jp-badge">文</span>
                 Kalimat Katakana
             </button>
+
+            <!-- New Games -->
+            <button class="menu-btn scramble-btn" onclick="openScrambleMenu()">
+                <span class="jp-badge">🧩</span>
+                Susun Kata
+            </button>
+            <button class="menu-btn listening-btn" onclick="openListeningMenu()">
+                <span class="jp-badge">🎵</span>
+                Tebak Suara
+            </button>
+            <button class="menu-btn translate-btn" onclick="openTranslatorMenu()">
+                <span class="jp-badge">🎙️</span>
+                Terjemahan Ajaib
+            </button>
+            <button class="menu-btn match-btn" onclick="openMatchGame()">
+                <span class="jp-badge">🃏</span>
+                Cocokkan Kartu
+            </button>
         </div>
     </div>
 
@@ -84,34 +119,38 @@
             <p id="feedback-text"></p>
         </div>
         
-        <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Soal Selanjutnya →</button>
+        <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Lanjut yuk →</button>
     </div>
 
     <div id="result-view" class="view">
         <div class="result-card">
-            <h2>Latihan Selesai! 🎉</h2>
+            <h2>Yeayy Selesai! 🎉</h2>
             <div class="score-circle">
                 <h1 id="final-score">0</h1>
-                <p>Skor Anda</p>
+                <p>Skor Kamu</p>
             </div>
-            <p id="score-message">Luar biasa! Pertahankan bakatmu!</p>
+            <p id="score-message">Kamu kerennn!</p>
         </div>
         
         <div class="result-actions">
-            <button class="btn-review" onclick="showReview()">🔍 Review Jawaban</button>
-            <button class="btn-restart" onclick="goHome()">🔄 Menu Utama</button>
+            <button class="btn-review" onclick="showReview()">👀 Cek Jawaban</button>
+            <button class="btn-restart" onclick="goHome()">🏠 Balik ke Menu</button>
         </div>
         
         <div id="review-container" class="review-container hidden">
-            <h3>Daftar Evaluasi:</h3>
+            <h3>Yuk cek satu-satu 👇</h3>
             <ul id="review-list"></ul>
         </div>
     </div>
 
     <div id="dictionary-view" class="view">
         <div class="quiz-header">
-            <h2>Kamus Interaktif 📖</h2>
+            <h2>Kamus 📖</h2>
             <button class="btn-quit" onclick="goHome()">Kembali</button>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="dict-search" class="dict-search" placeholder="🔍 Cari huruf atau arti (Misal: 'makan' / 'たべる')..." oninput="searchDictionary()">
         </div>
         
         <div class="dict-tabs">
@@ -124,7 +163,7 @@
         </div>
         
         <div class="feedback-box alert-success" style="margin-bottom: 16px;">
-            💡 Pencet kotak di bawah untuk mendengarkan suaranya!
+            🔊 Pencet hurufnya buat dengerin suaranya ya!
         </div>
 
         <div id="dict-grid" class="dict-grid">
@@ -138,8 +177,8 @@
         </div>
         
         <div class="feedback-box alert-success" style="margin-bottom: 16px;">
-            💡 Tulis hurufnya dengan tebal dan jelas di kotak bawah ini!
-        </div>
+            ✏️ Tulis hurufnya gede dan tebal biar kebaca ya!
+            </div>
 
         <div class="canvas-container">
             <canvas id="drawing-board" width="300" height="300"></canvas>
@@ -154,6 +193,144 @@
         <div id="draw-result-box" class="feedback-box hidden">
             <h1 id="draw-char-result" style="font-size: 48px;"></h1>
             <p id="draw-feedback-text"></p>
+        </div>
+    </div>
+
+    <!-- Scramble Game View -->
+    <div id="scramble-view" class="view">
+        <div class="quiz-header">
+            <span id="scramble-counter">Soal 1 / 10</span>
+            <button class="btn-quit" onclick="goHome()">Keluar</button>
+        </div>
+
+        <div class="progress-bar-container">
+            <div id="scramble-progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="feedback-box alert-success" style="margin-bottom: 16px;">
+            <p id="scramble-hint-text" style="font-weight: bold; font-size: 1.2em;">Hint</p>
+        </div>
+
+        <!-- Target area where selected letters go -->
+        <div id="scramble-answer-area" class="scramble-answer-area">
+            <!-- Filled dynamically -->
+        </div>
+
+        <!-- Available letters to tap -->
+        <div id="scramble-letters-area" class="scramble-letters-area">
+            <!-- Filled dynamically -->
+        </div>
+
+        <div class="scramble-actions" style="display: flex; gap: 10px; margin-top: 20px;">
+            <button class="btn-undo" style="flex: 1; border-radius: 50px; padding: 12px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s;" onclick="undoScramble()">↩️ Undo</button>
+            <button class="btn-clear" style="flex: 1; border-radius: 50px; padding: 12px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s;" onclick="clearScramble()">🗑️ Hapus Semua</button>
+        </div>
+        
+        <div id="scramble-feedback-box" class="feedback-box hidden">
+            <p id="scramble-feedback-text"></p>
+        </div>
+
+        <button id="scramble-next-btn" class="btn-next hidden" onclick="nextScramble()">Lanjut yuk →</button>
+    </div>
+
+    <!-- Listening Quiz View -->
+    <div id="listening-view" class="view">
+        <div class="quiz-header">
+            <span id="listening-counter">Soal 1 / 15</span>
+            <button class="btn-quit" onclick="goHome()">Keluar</button>
+        </div>
+
+        <div class="progress-bar-container">
+            <div id="listening-progress-fill" class="progress-fill"></div>
+        </div>
+        
+        <div class="question-container listening-container">
+            <button id="listen-replay-btn" class="listen-replay-btn" onclick="playCurrentListening()">
+                <span style="font-size: 4rem;">🔊</span>
+            </button>
+            <p style="margin-top: 10px; color: var(--text-2); font-weight: bold;">Pencet buat dengerin</p>
+        </div>
+        
+        <div class="options-container listening-options">
+            <!-- Filled dynamically -->
+        </div>
+        
+        <div id="listening-feedback-box" class="feedback-box hidden">
+            <p id="listening-feedback-text"></p>
+        </div>
+        
+        <button id="listening-next-btn" class="btn-next hidden" onclick="nextListening()">Lanjut yuk →</button>
+    </div>
+
+    <!-- Translate View -->
+    <div id="translate-view" class="view">
+        <div class="quiz-header">
+            <h2>Translator 🎙️</h2>
+            <button class="btn-quit" onclick="goHome()">Kembali</button>
+        </div>
+
+        <div class="translator-container">
+            <!-- Language Indicator -->
+            <div class="trans-lang-toggle">
+                <span id="lang-from" class="lang-tag active">🇮🇩 Indo</span>
+                <button class="btn-swap-lang" onclick="swapLanguage()" title="Tukar Bahasa">⇆</button>
+                <span id="lang-to" class="lang-tag">🇯🇵 Jepang</span>
+            </div>
+
+            <!-- Input Area -->
+            <div class="trans-input-box">
+                <textarea id="trans-input" placeholder="Ketik kalimat atau pencet mic buat ngomong..."></textarea>
+                <div class="trans-controls">
+                    <button class="btn-translate-action" onclick="handleTranslate()">Ajaibkan! ✨</button>
+                    <button id="trans-mic-btn" class="trans-mic-btn" onclick="toggleVoiceInput()">
+                        🎤
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output Area -->
+            <div id="trans-output-box" class="trans-output-box hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <p class="trans-label" style="margin:0;">Terjemahan:</p>
+                    <button class="btn-copy-trans" onclick="copyTranslation()" title="Salin Teks">📋 Salin</button>
+                </div>
+                <p id="trans-jp" class="trans-jp"></p>
+                <p id="trans-romaji" class="trans-romaji"></p>
+                <button class="btn-listen-trans" onclick="playTranslationSound()">🔊 Dengerin</button>
+            </div>
+            
+            <div id="trans-loading" class="trans-loading hidden">
+                Sedang memproses keajaiban... 🪄
+            </div>
+        </div>
+    </div>
+
+    <!-- Match Game View -->
+    <div id="match-view" class="view">
+        <div class="quiz-header">
+            <span id="match-counter">Cocok: 0 / 6</span>
+            <button class="btn-quit" onclick="goHome()">Keluar</button>
+        </div>
+
+        <div class="match-container">
+            <div id="memory-grid" class="memory-grid">
+                <!-- Cards filled dynamically -->
+            </div>
+            
+            <div id="match-win-box" class="feedback-box alert-success hidden" style="margin-top: 20px; text-align: center;">
+                <p>Wah hebat banget! Ingatanmu tajem sayang! 🎉💖</p>
+                <button class="btn-next" onclick="openMatchGame()" style="margin-top: 10px;">Main Lagi 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Microphone Permission Modal -->
+    <div id="mic-modal" class="mic-modal hidden">
+        <div class="mic-modal-content">
+            <span class="mic-modal-icon">🙏</span>
+            <h3>Izin Mic Dong!</h3>
+            <p>Laura butuh akses ke mikrofon buat dengerin suaramu. Kalo ada tulisan "Use your microphone" dari browser di pojok atas, pencet <b>Allow</b> atau <b>Izinkan</b> ya sayang! ✨</p>
+            <button class="btn-modal-close" onclick="closeMicModal()">Siap, Mengerti! 💖</button>
         </div>
     </div>
 
