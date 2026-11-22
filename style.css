@@ -1,6 +1,6 @@
 /* ============================================
    NIHONGO KUISU - Soft Sakura Dream Theme
-   Handcrafted with love for Laura 💖
+   Belajar Bahasa Jepang Interaktif
    ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
@@ -429,6 +429,22 @@ header p {
 .featured-btn .jp-badge { width: 50px; height: 50px; font-size: 22px; }
 .featured-btn .btn-title { font-size: clamp(16px, 4.2vw, 18px); }
 
+/* Hard Story Button */
+.hard-story-btn {
+    background: linear-gradient(135deg, #c0392b 0%, #8e44ad 50%, #2c3e50 100%);
+    box-shadow: 0 8px 24px rgba(192, 57, 43, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.hard-story-btn:hover {
+    box-shadow: 0 14px 32px rgba(192, 57, 43, 0.45);
+    transform: translateY(-4px) scale(1.02);
+}
+.hard-story-btn .jp-badge {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 118, 117, 0.4);
+    color: #ff7675;
+}
+
 .dict-btn        { background: linear-gradient(140deg, #9b8ec4, #7259be); }
 .draw-hira-btn   { background: linear-gradient(140deg, #6dcf98, #48b778); }
 .draw-kata-btn   { background: linear-gradient(140deg, #e88a9a, #c96475); }
@@ -462,6 +478,12 @@ header p {
     box-shadow: 0 2px 8px var(--sakura-glow);
 }
 
+.story-theme-badge.hard-badge {
+    background: linear-gradient(135deg, #c0392b, #8e44ad);
+    box-shadow: 0 2px 10px rgba(192, 57, 43, 0.45);
+    letter-spacing: 0.5px;
+}
+
 .story-counter-text {
     font-size: 13px;
     color: var(--text-2);
@@ -492,6 +514,42 @@ header p {
     height: 3px;
     border-radius: 24px 24px 0 0;
     background: linear-gradient(90deg, var(--sakura), var(--violet));
+}
+
+.story-chat-container.hard-mode {
+    border-color: rgba(192, 57, 43, 0.3);
+    box-shadow: 0 10px 30px rgba(192, 57, 43, 0.15);
+}
+
+.story-chat-container.hard-mode::before {
+    background: linear-gradient(90deg, #c0392b, #8e44ad, #2c3e50);
+}
+
+.chat-narration.hard-narration {
+    background: #ebe5ef;
+    border-color: rgba(192, 57, 43, 0.3);
+    color: #4a3b56;
+    font-weight: 600;
+}
+
+body.dark-mode .chat-narration.hard-narration {
+    background: #251b2e;
+    border-color: rgba(192, 57, 43, 0.4);
+    color: #cfb9df;
+}
+
+.chat-bubble-character.hard-bubble {
+    border-left: 4px solid #c0392b;
+}
+
+.chat-bubble-user.hard-user-bubble {
+    background: linear-gradient(135deg, #c0392b, #8e44ad);
+    box-shadow: 0 4px 16px rgba(192, 57, 43, 0.35);
+}
+
+.story-option-btn.hard-opt-btn:hover:not(:disabled) {
+    border-color: #e74c3c;
+    box-shadow: var(--shadow-md), 0 0 0 4px rgba(231, 76, 60, 0.12);
 }
 
 /* Narration Bubble (Activity in Indonesian, Grey colored) */
@@ -1248,6 +1306,7 @@ body.dark-mode .chat-narration.chat-past {
     flex-wrap: wrap;
     gap: 8px;
     justify-content: center;
+    align-items: center;
     min-height: 70px;
     margin-bottom: 30px;
     padding: 15px;
@@ -1255,6 +1314,7 @@ body.dark-mode .chat-narration.chat-past {
     border-radius: var(--r-md);
     box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.05);
     border: 2px dashed var(--border);
+    transition: background 0.3s, border-color 0.3s;
 }
 
 .scramble-letters-area { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; min-height: 120px; }
@@ -1262,20 +1322,26 @@ body.dark-mode .chat-narration.chat-past {
 .scramble-tile {
     width: clamp(45px, 12vw, 60px);
     height: clamp(45px, 12vw, 60px);
-    border-radius: 12px;
-    background: linear-gradient(140deg, #fff, #f8f8f8);
+    border-radius: 14px;
+    background: #ffffff;
     border: 2px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: clamp(20px, 6vw, 30px);
+    font-size: clamp(22px, 6vw, 30px);
     font-weight: bold;
     color: var(--text-1);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     cursor: pointer;
-    transition: 0.2s var(--ease);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.3s, border-color 0.3s, color 0.3s;
     user-select: none;
     font-family: 'Noto Sans JP', sans-serif;
+}
+
+.scramble-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--sakura);
+    box-shadow: 0 8px 18px rgba(255, 117, 151, 0.2);
 }
 
 .scramble-tile:active { transform: scale(0.9); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
@@ -1292,6 +1358,47 @@ body.dark-mode .chat-narration.chat-past {
     font-weight: bold;
     padding-bottom: 5px;
     font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text-1);
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.scramble-slot.filled {
+    border-bottom-color: var(--sakura);
+    color: var(--sakura);
+    font-weight: 800;
+}
+
+/* Dark mode scramble */
+body.dark-mode .scramble-answer-area {
+    background: rgba(22, 20, 48, 0.85);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .scramble-slot {
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+body.dark-mode .scramble-slot.filled {
+    border-bottom-color: #ff85a1;
+    color: #ff94b4;
+    text-shadow: 0 0 10px rgba(255, 133, 161, 0.5);
+}
+
+body.dark-mode .scramble-tile {
+    background: linear-gradient(145deg, #2b274e, #1e1b3d) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .scramble-tile:hover {
+    background: linear-gradient(145deg, #383363, #26224d) !important;
+    border-color: #ff85a1 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 22px rgba(255, 117, 151, 0.35);
+    transform: translateY(-2px);
 }
 
 /* ============================================

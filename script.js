@@ -152,7 +152,7 @@ const questionBank = {
         { q: "えんぴつ", correct: "Pensil", wrong: "Penghapus" },
         { q: "つくえ", correct: "Meja", wrong: "Kursi" },
         { q: "いす", correct: "Kursi", wrong: "Papan Tulis" },
-        { q: "かのじょ", correct: "Pacar Perempuan / Dia (Pr)", wrong: "Dia (Lk)" },
+        { q: "かのじょ", correct: "Dia (Perempuan)", wrong: "Dia (Laki-laki)" },
         { q: "こいびと", correct: "Kekasih", wrong: "Teman" },
         { q: "すき", correct: "Suka", wrong: "Benci" },
         { q: "きれい", correct: "Cantik / Bersih", wrong: "Kotor" },
@@ -682,7 +682,7 @@ function selectOption(selectedIndex) {
             "Benerr! Pinterr kamu 🤩",
             "Yess betull! 💪",
             "Wihh jago dehh 🌸",
-            "Keren sayangkuu! ✨",
+            "Keren bangett! ✨",
             "Mantapp bener lagi! 🔥",
             "Nahhh gitu dong! 💖",
             "Slayyy! Bener bgt! 🌟"
@@ -695,7 +695,7 @@ function selectOption(selectedIndex) {
         if (otherBtn.dataset.isCorrect === 'true') otherBtn.classList.add('correct');
         const wrongMsgs = [
             `Yaahh salah 😢 Jawabannya: ${qData.correct}`,
-            `Oops bukan itu sayang, yang bener: ${qData.correct} 😅`,
+            `Oops bukan itu, yang bener: ${qData.correct} 😅`,
             `Hmm belum tepat, harusnya: ${qData.correct} 📝`,
             `Meleset dikit! Jawabannya ${qData.correct} ya 🫣`
         ];
@@ -724,10 +724,10 @@ function endQuiz() {
     document.getElementById('final-score').innerText = finalScore;
     
     const msg = document.getElementById('score-message');
-    if (finalScore >= 90) msg.innerText = "Gilaaa sempurna hampir! Kamu emang the best 🌸💖";
+    if (finalScore >= 90) msg.innerText = "Gilaaa hampir sempurna! Kamu emang the best 🌸✨";
     else if (finalScore >= 70) msg.innerText = "Kerennn! Tinggal dikit lagi nih 🔥";
     else if (finalScore >= 50) msg.innerText = "Lumayan bangett! Coba lagi pasti lebih jago 💪";
-    else msg.innerText = "Ga papa sayang, pelan-pelan aja ya 🤗✨";
+    else msg.innerText = "Tidak apa-apa, pelan-pelan saja ya belajarnya! 🤗✨";
 }
 
 function showReview() {
@@ -954,7 +954,7 @@ function searchDictionary() {
     });
     
     if (uniqueMatches.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-2); padding: 20px;">Ga ketemu hasilnya sayang... 😢</div>`;
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-2); padding: 20px;">Tidak ditemukan hasil pencarian... 🔍</div>`;
         return;
     }
     
@@ -1234,8 +1234,7 @@ function updateScrambleBoard() {
         slot.className = 'scramble-slot';
         if(scrambleSelectedLetters[i]) {
             slot.innerText = scrambleSelectedLetters[i].char;
-            slot.style.borderBottomColor = 'var(--sakura)';
-            slot.style.color = 'var(--sakura)';
+            slot.classList.add('filled');
         }
         ansArea.appendChild(slot);
     }
@@ -1309,7 +1308,7 @@ function checkScrambleAnswer() {
         ansArea.style.borderColor = "var(--teal)";
     } else {
         feedbackBox.className = "feedback-box alert-danger";
-        feedbackText.innerText = `Kurang tepat sayang. Yang benar: ${correctWord}`;
+        feedbackText.innerText = `Kurang tepat. Yang benar: ${correctWord}`;
         ansArea.style.borderColor = "var(--coral)";
         ansArea.style.animation = "wrongShake 0.5s ease";
     }
@@ -1335,8 +1334,8 @@ function endScramble() {
     let finalScore = Math.round((scrambleScore / scrambleQuestions.length) * 100);
     document.getElementById('final-score').innerText = finalScore;
     const msg = document.getElementById('score-message');
-    if (finalScore >= 90) msg.innerText = "Wow! Susun katanya jago banget! 🧩💖";
-    else if (finalScore >= 70) msg.innerText = "Wahh udah lumayan banget sayang! ✨";
+    if (finalScore >= 90) msg.innerText = "Wow! Susun katanya jago banget! 🧩✨";
+    else if (finalScore >= 70) msg.innerText = "Wahh udah bagus banget! Terus semangat ya! ✨";
     else msg.innerText = "Gak apa-apa, namanya juga belajar! Semangat terus ya! 💪";
 }
 
@@ -1430,7 +1429,7 @@ function selectListeningOption(index, optObj) {
         selectedBtn.classList.add('correct');
         listeningScore++;
         feedbackBox.className = "feedback-box alert-success";
-        feedbackText.innerText = `Hebat! Telingamu tajam banget sayang! 🎵`;
+        feedbackText.innerText = `Hebat! Pendengaranmu sangat tajam! 🎵`;
     } else {
         selectedBtn.classList.add('wrong');
         // Find correct button
@@ -1488,7 +1487,7 @@ function openTranslatorMenu() {
             speechRec.onstart = () => {
                 isRecording = true;
                 document.getElementById('trans-mic-btn').classList.add('listening');
-                document.getElementById('trans-input').placeholder = "Mendengarkan suaramu sayang... 💖";
+                document.getElementById('trans-input').placeholder = "Mendengarkan suaramu... 🎙️";
             };
             
             speechRec.onresult = (event) => {
@@ -1515,7 +1514,7 @@ function openTranslatorMenu() {
 
 function toggleVoiceInput() {
     if (!speechRec) {
-        alert("Yah sayang, browser kamu belum dukung fitur suara ini. Pake Google Chrome ya!");
+        alert("Browser kamu belum mendukung fitur suara ini. Silakan gunakan Google Chrome ya!");
         return;
     }
     
@@ -1607,7 +1606,7 @@ async function handleTranslate() {
             document.getElementById('trans-jp').innerText = currentTransText;
             
             if (transDirection === 'ja|id') {
-                document.getElementById('trans-romaji').innerText = "Artinya kayak gitu sayang! ✨";
+                document.getElementById('trans-romaji').innerText = "Terjemahan berhasil! ✨";
             } else {
                 document.getElementById('trans-romaji').innerText = "Tinggal pencet tombol buat dengerin! 🔊";
             }
@@ -1619,7 +1618,7 @@ async function handleTranslate() {
         }
     } catch (err) {
         console.error(err);
-        alert("Duh koneksi internetnya putus nih sayang, gagal terjemahin.");
+        alert("Koneksi internet terputus, gagal menerjemahkan.");
         document.getElementById('trans-loading').classList.add('hidden');
     }
 }

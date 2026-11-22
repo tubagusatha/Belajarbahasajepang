@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Belajar Bahasa Jepang interaktif - Hiragana, Katakana, Kamus bersuara & Quiz seru untuk Laura!">
+    <meta name="description" content="Belajar Bahasa Jepang interaktif - Hiragana, Katakana, Kamus bersuara & Quiz seru!">
     <meta name="theme-color" content="#e84393">
-    <title>Nihongo Kuisu - Belajar Bahasa Jepang</title>
+    <title>Nihongo Kuisu - Belajar Bahasa Jepang Interaktif</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,16 +87,25 @@
     <div id="home-view" class="view active">
         <header>
             <div class="logo-jp">🌸</div>
-            <h1>Belajar Bahasa Jepang Buat Pacar Ku Laura</h1>
-            <p>Semangatt yaa sayangkuu kamuu pastii bisaa!!</p>
+            <h1>Belajar Bahasa Jepang Interaktif</h1>
+            <p>Kuasai Hiragana, Katakana, dan Percakapan Bahasa Jepang Sehari-hari!</p>
         </header>
         <div class="grid-menu">
-            <!-- Feature Highlight: Latihan Percakapan -->
-            <button class="menu-btn story-btn featured-btn" onclick="openStoryQuiz()">
+            <!-- Feature Highlight: Latihan Percakapan Santai -->
+            <button class="menu-btn story-btn featured-btn" onclick="openStoryQuiz('normal')">
                 <span class="jp-badge"><i class="fa-solid fa-comments"></i></span>
                 <div class="btn-text-group">
-                    <span class="btn-title">Latihan Percakapan (15 Tema Cerita)</span>
-                    <span class="btn-subtitle">Room chat 10 pertanyaan per tema 💬</span>
+                    <span class="btn-title">Latihan Percakapan (Mode Santai)</span>
+                    <span class="btn-subtitle">15 tema cerita manis & seru 🌸</span>
+                </div>
+            </button>
+
+            <!-- Feature Highlight: Latihan Percakapan SUSAH BANGET -->
+            <button class="menu-btn hard-story-btn featured-btn" onclick="openStoryQuiz('hard')">
+                <span class="jp-badge"><i class="fa-solid fa-skull-crossbones"></i></span>
+                <div class="btn-text-group">
+                    <span class="btn-title">Percakapan SUSAH BANGET 🔥</span>
+                    <span class="btn-subtitle">Misteri, bikin bingung & menjebak! 💀</span>
                 </div>
             </button>
 
@@ -360,7 +369,7 @@
         <div class="match-container">
             <div id="memory-grid" class="memory-grid"></div>
             <div id="match-win-box" class="feedback-box alert-success hidden" style="margin-top: 20px; text-align: center;">
-                <p>Wah hebat banget! Ingatanmu tajem sayang! 🎉💖</p>
+                <p>Wah hebat banget! Ingatanmu sangat tajam! 🎉✨</p>
                 <button class="btn-next" onclick="openMatchGame()" style="margin-top: 10px;"><i class="fa-solid fa-rotate"></i> Main Lagi</button>
             </div>
         </div>
@@ -399,10 +408,10 @@
     <!-- MIC MODAL -->
     <div id="mic-modal" class="mic-modal hidden">
         <div class="mic-modal-content">
-            <span class="mic-modal-icon"><i class="fa-solid fa-hands-praying" style="font-size:4rem; color:var(--sakura);"></i></span>
-            <h3>Izin Mic Dong!</h3>
-            <p>Laura butuh akses ke mikrofon buat dengerin suaramu. Kalo ada tulisan "Use your microphone" dari browser di pojok atas, pencet <b>Allow</b> atau <b>Izinkan</b> ya sayang! ✨</p>
-            <button class="btn-modal-close" onclick="closeMicModal()"><i class="fa-solid fa-heart"></i> Siap, Mengerti!</button>
+            <span class="mic-modal-icon"><i class="fa-solid fa-microphone-lines" style="font-size:4rem; color:var(--sakura);"></i></span>
+            <h3>Izin Akses Mikrofon</h3>
+            <p>Aplikasi butuh akses ke mikrofon untuk mendengarkan suaramu. Jika muncul notifikasi "Use your microphone" dari browser di pojok atas, silakan klik <b>Allow</b> atau <b>Izinkan</b> ya! ✨</p>
+            <button class="btn-modal-close" onclick="closeMicModal()"><i class="fa-solid fa-check"></i> Siap, Mengerti!</button>
         </div>
     </div>
 
