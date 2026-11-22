@@ -569,6 +569,11 @@ function switchView(viewId) {
 }
 
 function goHome() {
+    const restartBtn = document.querySelector('.result-actions .btn-restart');
+    if (restartBtn) {
+        restartBtn.innerHTML = `<i class="fa-solid fa-house"></i> Balik ke Menu`;
+        restartBtn.onclick = () => goHome();
+    }
     switchView('home-view');
 }
 
@@ -1785,15 +1790,11 @@ function resetBoard() {
 function toggleTheme() {
     const body = document.body;
     const themeBtn = document.getElementById('theme-btn');
-    
-    // Menambah atau menghapus class 'dark-mode' di body
     body.classList.toggle('dark-mode');
-    
-    // Ganti ikon tombol sesuai mode aktif
     if (body.classList.contains('dark-mode')) {
-        themeBtn.innerText = '☀️'; 
+        themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
     } else {
-        themeBtn.innerText = '🌙'; 
+        themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
     }
 }
 
