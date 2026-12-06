@@ -57,7 +57,7 @@
                 'もってきて',
                 'もってとって'
             ],
-            correctIndex: 0
+            correctIndex: 1
         },
         {
             id: 4,
@@ -93,7 +93,7 @@
                 'しずか',
                 'べんり'
             ],
-            correctIndex: 1
+            correctIndex: 2
         },
         {
             id: 6,
@@ -222,14 +222,14 @@
             section: 'かんじのいみとようほう',
             promptHtml: '田中さんは、いつも黒い服を（　）います。 <span class="exam-req-mark" aria-hidden="true">*</span>',
             options: ['着いて', '着て', '着って', '着きて'],
-            correctIndex: 1
+            correctIndex: 0
         },
         {
             id: 22,
             section: 'かんじのいみとようほう',
             promptHtml: '今度の日曜日は何か（　）がありますか。 <span class="exam-req-mark" aria-hidden="true">*</span>',
             options: ['注文', '様', '会計', '予約'],
-            correctIndex: 3
+            correctIndex: 0
         },
         {
             id: 23,
@@ -250,7 +250,7 @@
             section: 'かんじのいみとようほう',
             promptHtml: 'ご飯んの（　）は、どうなさいますか。 <span class="exam-req-mark" aria-hidden="true">*</span>',
             options: ['量', '料', '留', '両'],
-            correctIndex: 0
+            correctIndex: 1
         },
         {
             id: 26,
@@ -264,7 +264,7 @@
             section: 'かんじのいみとようほう',
             promptHtml: 'テーブルと（　）がございますが…。 <span class="exam-req-mark" aria-hidden="true">*</span>',
             options: ['座木', '数木', '座敷', '数敷'],
-            correctIndex: 2
+            correctIndex: 3
         },
 
         // ぶんぽう (Pages 15-16)
@@ -294,14 +294,14 @@
             section: 'ぶんぽう',
             promptHtml: 'バスセンターで、バス（　）降ります。 <span class="exam-req-mark" aria-hidden="true">*</span>',
             options: ['に', 'が', 'で', 'を'],
-            correctIndex: 3
+            correctIndex: 2
         },
         {
             id: 32,
             section: 'ぶんぽう',
             promptHtml: '日曜日は、家で（　）たいです。 <span class="exam-req-mark" aria-hidden="true">*</span>',
             options: ['ゆっくる', 'ゆっくりし', 'ゆっくり', 'ゆっくりして'],
-            correctIndex: 1
+            correctIndex: 2
         },
         {
             id: 33,
@@ -317,7 +317,7 @@
             section: 'ひょうげん',
             promptHtml: 'A:ラメン、(　　　)よ。どうですか？<br>B:すみません、ラメンは苦手なんです。 <span class="exam-req-mark" aria-hidden="true">*</span>',
             options: ['べんりです', 'あたらしいです', 'おいしいです', 'しずかです'],
-            correctIndex: 2
+            correctIndex: 1
         },
         {
             id: 35,
@@ -519,7 +519,7 @@
                 alt: 'Teks bacaan dan ilustrasi kereta lokal 300 yen serta shinkansen 10000 yen untuk perjalanan bersama orang tua'
             },
             options: ['２０６００円です', '３０９００円です', '１３０００円です'],
-            correctIndex: 1
+            correctIndex: 0
         },
         {
             id: 51,
