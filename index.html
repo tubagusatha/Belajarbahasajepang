@@ -2,10 +2,11 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Belajar Bahasa Jepang interaktif - Hiragana, Katakana, Kamus bersuara & Quiz seru!">
     <meta name="theme-color" content="#e84393">
     <title>Nihongo Kuisu - Belajar Bahasa Jepang Interaktif</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,6 +92,14 @@
             <p>Kuasai Hiragana, Katakana, dan Percakapan Bahasa Jepang Sehari-hari!</p>
         </header>
         <div class="grid-menu">
+            <!-- Ujian Akhir -->
+            <button type="button" class="menu-btn exam-btn featured-btn" onclick="openFinalExam()">
+                <span class="jp-badge" aria-hidden="true"><i class="fa-solid fa-file-pen"></i></span>
+                <div class="btn-text-group">
+                    <span class="btn-title">Ujian Akhir</span>
+                </div>
+            </button>
+
             <!-- Feature Highlight: Latihan Percakapan Santai -->
             <button class="menu-btn story-btn featured-btn" onclick="openStoryQuiz('normal')">
                 <span class="jp-badge"><i class="fa-solid fa-comments"></i></span>
@@ -405,6 +414,112 @@
         <button id="story-next-btn" class="btn-next hidden" onclick="nextStory()"><i class="fa-solid fa-arrow-right"></i> Lanjut yuk</button>
     </div>
 
+    <!-- FINAL EXAM VIEW -->
+    <div id="exam-view" class="view">
+        <!-- SOAL UJIAN (Halaman 1 Header + Halaman 2-24 Soal PDF) -->
+        <div id="exam-quiz-panel" class="exam-panel">
+            <div class="quiz-header exam-quiz-topbar">
+                <div class="story-title-header">
+                    <span id="exam-section-badge" class="story-theme-badge exam-header-badge">ごいのいみ</span>
+                    <span id="exam-counter" class="story-counter-text">Soal 1 / 51</span>
+                </div>
+                <div class="exam-topbar-actions">
+                    <button type="button" id="exam-map-toggle-btn" class="exam-map-toggle" aria-expanded="false" aria-controls="exam-map-panel" onclick="toggleExamMap()">
+                        <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
+                        <span id="exam-answered-count">Terjawab 0/51</span>
+                    </button>
+                    <button type="button" class="btn-quit" onclick="exitFinalExam()"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Keluar</button>
+                </div>
+            </div>
+
+            <div class="exam-paper-header">
+                <h2 class="exam-main-title">UJIAN AKHIR PELATIHAN DASAR (2)</h2>
+                <p class="exam-main-subtitle">Total point 250. Syarat lulus 200</p>
+            </div>
+
+            <div class="progress-bar-container">
+                <div id="exam-progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="exam-map-panel" class="exam-map-panel hidden" role="region" aria-label="Navigasi nomor soal">
+                <div class="exam-map-head">
+                    <strong>Daftar Nomor Soal</strong>
+                    <button type="button" class="exam-map-submit-btn" onclick="requestSubmitExam()">Kumpulkan Ujian</button>
+                </div>
+                <div id="exam-map-grid" class="exam-map-grid"></div>
+            </div>
+
+            <div class="exam-question-card">
+                <div id="exam-question-prompt" class="exam-question-prompt"></div>
+
+                <div id="exam-audio-area" class="exam-audio-area hidden">
+                    <p id="exam-audio-status" class="exam-audio-status" aria-live="polite"></p>
+                </div>
+
+                <div id="exam-image-frame" class="exam-image-frame hidden">
+                    <img id="exam-question-img" src="" alt="" width="400" height="400">
+                </div>
+            </div>
+
+            <div id="exam-options-container" class="story-options-container exam-options-container" role="group" aria-label="Pilihan jawaban"></div>
+
+            <div id="exam-submit-confirm" class="feedback-box alert-danger exam-submit-confirm hidden" role="alert">
+                <p id="exam-submit-confirm-text"></p>
+                <div class="exam-confirm-actions">
+                    <button type="button" class="exam-confirm-secondary" onclick="jumpToFirstUnanswered()">Cek Soal Kosong</button>
+                    <button type="button" class="exam-confirm-primary" onclick="submitFinalExam()">Tetap Kumpulkan</button>
+                </div>
+            </div>
+
+            <div class="exam-nav-actions">
+                <button type="button" id="exam-prev-btn" class="exam-nav-btn exam-prev-btn" onclick="prevExamQuestion()">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Sebelumnya
+                </button>
+                <button type="button" id="exam-next-btn" class="exam-nav-btn exam-next-btn" onclick="nextExamQuestion()">
+                    Selanjutnya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" id="exam-finish-btn" class="exam-nav-btn exam-finish-btn hidden" onclick="requestSubmitExam()">
+                    <i class="fa-solid fa-check" aria-hidden="true"></i> Kumpulkan Ujian
+                </button>
+            </div>
+        </div>
+
+        <!-- HASIL & PEMBAHASAN UJIAN -->
+        <div id="exam-result-panel" class="exam-panel hidden">
+            <div class="result-card exam-result-card">
+                <p class="exam-res-kicker">UJIAN AKHIR PELATIHAN DASAR (2)</p>
+                <h2>Hasil Ujian Akhir</h2>
+
+                <div class="score-circle exam-score-circle">
+                    <h1 id="exam-res-points">0</h1>
+                    <p>dari 250 poin</p>
+                </div>
+
+                <div id="exam-res-status" class="exam-status-badge"></div>
+                <p id="exam-res-correct-count" class="exam-res-correct"></p>
+
+                <div id="exam-section-breakdown" class="exam-section-breakdown"></div>
+            </div>
+
+            <div class="result-actions exam-result-actions">
+                <button type="button" class="btn-review" onclick="toggleExamReview()"><i class="fa-solid fa-eye" aria-hidden="true"></i> Cek Jawaban</button>
+                <button type="button" class="btn-next exam-retry-btn" onclick="openFinalExam()"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Ulangi Ujian</button>
+                <button type="button" class="btn-restart exam-home-btn" onclick="exitFinalExam()"><i class="fa-solid fa-house" aria-hidden="true"></i> Balik ke Menu</button>
+            </div>
+
+            <div id="exam-review-panel" class="review-container hidden">
+                <div class="exam-review-header">
+                    <h3>Pembahasan Soal (51 Soal)</h3>
+                    <div class="exam-review-filters">
+                        <button type="button" id="exam-filter-all" class="exam-filter-btn active" onclick="setExamReviewFilter('all')">Semua</button>
+                        <button type="button" id="exam-filter-wrong" class="exam-filter-btn" onclick="setExamReviewFilter('wrong')">Salah / Kosong</button>
+                    </div>
+                </div>
+                <ul id="exam-review-list" class="exam-review-list"></ul>
+            </div>
+        </div>
+    </div>
+
     <!-- MIC MODAL -->
     <div id="mic-modal" class="mic-modal hidden">
         <div class="mic-modal-content">
@@ -417,5 +532,6 @@
 
     <script src="script.js"></script>
     <script src="story.js"></script>
+    <script src="exam.js"></script>
 </body>
 </html>
